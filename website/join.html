@@ -1580,10 +1580,10 @@
 
       </div>
 
-      <iframe
+      <!-- <iframe
         src="https://forms.zohopublic.in/YOUR_ZOHO_FORM_LINK"
         loading="lazy"
-      ></iframe>
+      ></iframe> -->
 
     </div>
 
@@ -1595,13 +1595,13 @@
 
   <script>
     // 1. PLACE YOUR GOOGLE APPS SCRIPT WEB APP EXECUTION URL HERE
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwnVdIRuQlRr3sp2s18c6ZzU77lJsn5FEBydKN9P-e_loPgQbJaI8SdQRaDXSCiY8xB/exec'; 
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzBMlmSA6vpCzKjFBa6n3aXd3-lqxZRy_OU-csEwCRIFHg8K_0Q_2o8YILa6HkIwgRb/exec'; 
 
     document.getElementById('careerForm').addEventListener('submit', function(e) {
       e.preventDefault();
 
       // Simple Guard: trigger fallback layout directly if endpoint is missing
-      if (APPS_SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE' || APPS_SCRIPT_URL === '') {
+      if (APPS_SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbzBMlmSA6vpCzKjFBa6n3aXd3-lqxZRy_OU-csEwCRIFHg8K_0Q_2o8YILa6HkIwgRb/exec' || APPS_SCRIPT_URL === '') {
         triggerFallback("Primary backend endpoint missing. Redirecting to backup portal...");
         return;
       }
