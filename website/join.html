@@ -14,6 +14,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://script.google.com" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
 
@@ -21,19 +22,11 @@
 
   <style>
 
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
+    *{ margin:0; padding:0; box-sizing:border-box; }
 
-    html{
-      scroll-behavior:smooth;
-      -webkit-text-size-adjust:100%;
-    }
+    html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 
     :root{
-
       --primary:#4f46e5;
       --primary-dark:#4338ca;
       --secondary:#7c3aed;
@@ -48,29 +41,13 @@
       --border-hover:#cbd5e1;
       --success:#10b981;
       --danger:#ef4444;
-
-      --shadow:
-      0 18px 45px rgba(15,23,42,0.08);
-      --shadow-sm:
-      0 4px 16px rgba(15,23,42,0.05);
-
+      --shadow:0 18px 45px rgba(15,23,42,0.08);
+      --shadow-sm:0 4px 16px rgba(15,23,42,0.05);
       --radius:20px;
-
     }
 
     body{
-
-      font-family:
-      "Inter",
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      Roboto,
-      Oxygen,
-      Ubuntu,
-      Cantarell,
-      sans-serif;
-
+      font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
       background:var(--light);
       color:var(--text);
       line-height:1.6;
@@ -78,754 +55,338 @@
       min-height:100vh;
       display:flex;
       flex-direction:column;
-
     }
 
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
+    a{ text-decoration:none; color:inherit; }
+    img{ max-width:100%; display:block; }
 
-    img{
-      max-width:100%;
-      display:block;
-    }
-
-    /* ====================================
-       HERO
-    ==================================== */
+    /* ============ HERO ============ */
 
     .hero{
-
       position:relative;
       overflow:hidden;
       background:
-      radial-gradient(circle at 18% 20%, rgba(79,70,229,0.28), transparent 45%),
-      radial-gradient(circle at 82% 75%, rgba(124,58,237,0.26), transparent 45%),
-      linear-gradient(
-      rgba(15,23,42,0.88),
-      rgba(15,23,42,0.92)
-      ),
-      url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop")
-      center/cover no-repeat;
-
+        radial-gradient(circle at 18% 20%, rgba(79,70,229,0.28), transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(124,58,237,0.26), transparent 45%),
+        linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.92)),
+        url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop") center/cover no-repeat;
       color:white;
       padding:clamp(3.25rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2rem);
       text-align:center;
-
     }
 
-    .hero-content{
-
-      max-width:900px;
-      margin:auto;
-      position:relative;
-      z-index:1;
-
-    }
+    .hero-content{ max-width:900px; margin:auto; position:relative; z-index:1; }
 
     .hero-tag{
-
-      display:inline-flex;
-      align-items:center;
-      gap:0.6rem;
-
+      display:inline-flex; align-items:center; gap:0.6rem;
       padding:0.55rem 1.15rem;
-
       border-radius:999px;
-
       background:rgba(255,255,255,0.1);
       backdrop-filter:blur(8px);
-
       border:1px solid rgba(255,255,255,0.16);
-
       margin-bottom:1.35rem;
-
-      font-size:0.9rem;
-      font-weight:500;
-      letter-spacing:0.01em;
-
+      font-size:0.9rem; font-weight:500; letter-spacing:0.01em;
     }
 
     .hero h1{
-
       font-size:clamp(1.9rem, 4.5vw, 3.35rem);
-      font-weight:800;
-      letter-spacing:-0.02em;
-      line-height:1.14;
+      font-weight:800; letter-spacing:-0.02em; line-height:1.14;
       margin-bottom:1.15rem;
-
     }
 
     .hero p{
-
-      max-width:740px;
-      margin:auto;
+      max-width:740px; margin:auto;
       color:rgba(255,255,255,0.84);
       font-size:clamp(0.98rem, 1.8vw, 1.1rem);
       line-height:1.65;
-
     }
 
-    /* ====================================
-       CONTAINER
-    ==================================== */
+    /* ============ LAYOUT ============ */
 
     .container{
-
-      width:100%;
-      max-width:1320px;
-      margin:0 auto;
+      width:100%; max-width:1320px; margin:0 auto;
       padding:clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem);
       flex:1;
-
     }
 
     .layout{
-
       display:grid;
       grid-template-columns:minmax(280px, 340px) minmax(0, 1fr);
       gap:clamp(1.5rem, 3vw, 2.25rem);
       align-items:start;
-
     }
 
-    /* ====================================
-       SIDEBAR
-    ==================================== */
+    /* ============ SIDEBAR ============ */
 
     .sidebar{
-
       background:white;
       border-radius:var(--radius);
       padding:clamp(1.5rem, 2.5vw, 2rem);
       border:1px solid var(--border);
       box-shadow:var(--shadow);
       min-width:0;
-
-      position:sticky;
-      top:24px;
-
+      position:sticky; top:24px;
     }
 
-    .sidebar h3{
-
-      font-size:1.35rem;
-      font-weight:700;
-      color:var(--dark);
-      margin-bottom:0.65rem;
-
-    }
+    .sidebar h3{ font-size:1.35rem; font-weight:700; color:var(--dark); margin-bottom:0.65rem; }
 
     .sidebar > p{
-
-      color:var(--muted);
-      font-size:0.95rem;
-      margin-bottom:1.5rem;
-      padding-bottom:1.25rem;
+      color:var(--muted); font-size:0.95rem;
+      margin-bottom:1.5rem; padding-bottom:1.25rem;
       border-bottom:1px solid var(--border);
-
     }
 
-    .sidebar-list{
-
-      list-style:none;
-      display:grid;
-      grid-template-columns:1fr;
-      gap:1.25rem;
-
-    }
-
-    .sidebar-list li{
-
-      display:flex;
-      gap:0.95rem;
-      align-items:flex-start;
-      min-width:0;
-
-    }
+    .sidebar-list{ list-style:none; display:grid; grid-template-columns:1fr; gap:1.25rem; }
+    .sidebar-list li{ display:flex; gap:0.95rem; align-items:flex-start; min-width:0; }
 
     .icon-box{
-
-      width:44px;
-      height:44px;
-
-      border-radius:12px;
-
-      background:rgba(79,70,229,0.1);
-
-      color:var(--primary);
-
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:1.05rem;
-
-      flex-shrink:0;
-
+      width:44px; height:44px; border-radius:12px;
+      background:rgba(79,70,229,0.1); color:var(--primary);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.05rem; flex-shrink:0;
     }
 
-    .sidebar-content{
-      min-width:0;
-    }
+    .sidebar-content{ min-width:0; }
+    .sidebar-content h4{ color:var(--dark); font-size:0.98rem; font-weight:600; margin-bottom:0.2rem; }
+    .sidebar-content p{ color:var(--muted); font-size:0.88rem; line-height:1.55; margin:0; }
 
-    .sidebar-content h4{
-
-      color:var(--dark);
-      font-size:0.98rem;
-      font-weight:600;
-      margin-bottom:0.2rem;
-
-    }
-
-    .sidebar-content p{
-
-      color:var(--muted);
-      font-size:0.88rem;
-      line-height:1.55;
-      margin:0;
-
-    }
-
-    /* ====================================
-       FORM CARD
-    ==================================== */
+    /* ============ FORM CARD ============ */
 
     .form-card{
-
-      background:white;
-      border-radius:var(--radius);
-      border:1px solid var(--border);
-      overflow:hidden;
-      box-shadow:var(--shadow);
-      min-width:0;
-      width:100%;
-
+      background:white; border-radius:var(--radius);
+      border:1px solid var(--border); overflow:hidden;
+      box-shadow:var(--shadow); min-width:0; width:100%;
     }
 
     .form-header{
-
-      background:
-      linear-gradient(
-      135deg,
-      var(--primary),
-      var(--secondary)
-      );
-
+      background:linear-gradient(135deg, var(--primary), var(--secondary));
       color:white;
       padding:clamp(1.75rem, 3.5vw, 2.5rem);
-
     }
 
-    .form-header h2{
+    .form-header h2{ font-size:clamp(1.5rem, 2.8vw, 2rem); font-weight:700; margin-bottom:0.6rem; }
+    .form-header p{ color:rgba(255,255,255,0.9); font-size:0.96rem; line-height:1.6; margin-top:0.45rem; }
+    .form-header a{ color:#ffffff; font-weight:600; text-decoration:underline; text-underline-offset:3px; word-break:break-word; }
+    .form-header a:hover{ opacity:0.85; }
 
-      font-size:clamp(1.5rem, 2.8vw, 2rem);
-      font-weight:700;
-      margin-bottom:0.6rem;
-
-    }
-
-    .form-header p{
-
-      color:rgba(255,255,255,0.9);
-      font-size:0.96rem;
-      line-height:1.6;
-      margin-top:0.45rem;
-
-    }
-
-    .form-header a{
-
-      color:#ffffff;
-      font-weight:600;
-      text-decoration:underline;
-      text-underline-offset:3px;
-      word-break:break-word;
-
-    }
-
-    .form-header a:hover{
-      opacity:0.85;
-    }
-
-    form{
-
-      padding:clamp(1.5rem, 3.5vw, 2.5rem);
-
-    }
+    form{ padding:clamp(1.5rem, 3.5vw, 2.5rem); }
 
     .form-section{
-
-      margin-bottom:2.25rem;
-      padding-bottom:2.25rem;
-      border-bottom:1px solid var(--border);
-      min-width:0;
-
+      margin-bottom:2.25rem; padding-bottom:2.25rem;
+      border-bottom:1px solid var(--border); min-width:0;
     }
 
-    .form-section:last-of-type{
+    .form-section:last-of-type{ margin-bottom:1.5rem; padding-bottom:0; border-bottom:none; }
 
-      margin-bottom:1.5rem;
-      padding-bottom:0;
-      border-bottom:none;
-
-    }
-
-    .section-title{
-
-      display:flex;
-      align-items:center;
-      gap:0.85rem;
-
-      margin-bottom:1.45rem;
-
-    }
+    .section-title{ display:flex; align-items:center; gap:0.85rem; margin-bottom:1.45rem; }
 
     .section-title i{
-
-      width:42px;
-      height:42px;
-      flex-shrink:0;
-
-      border-radius:12px;
-
-      background:rgba(79,70,229,0.1);
-
-      color:var(--primary);
-
-      display:flex;
-      align-items:center;
-      justify-content:center;
-
+      width:42px; height:42px; flex-shrink:0; border-radius:12px;
+      background:rgba(79,70,229,0.1); color:var(--primary);
+      display:flex; align-items:center; justify-content:center;
     }
 
-    .section-title h3{
-
-      color:var(--dark);
-      font-size:clamp(1.12rem, 2vw, 1.3rem);
-      font-weight:700;
-
-    }
+    .section-title h3{ color:var(--dark); font-size:clamp(1.12rem, 2vw, 1.3rem); font-weight:700; }
 
     .form-grid{
-
       display:grid;
       grid-template-columns:repeat(2, minmax(0, 1fr));
-      gap:1.25rem 1.5rem;
-      min-width:0;
-
+      gap:1.25rem 1.5rem; min-width:0;
     }
 
-    .form-group{
+    .form-group{ display:flex; flex-direction:column; min-width:0; }
+    .full-width{ grid-column:1 / -1; }
 
-      display:flex;
-      flex-direction:column;
-      min-width:0;
+    label{ margin-bottom:0.5rem; font-size:0.93rem; font-weight:600; color:var(--dark); line-height:1.4; }
+    .required{ color:var(--danger); }
 
-    }
-
-    .full-width{
-
-      grid-column:1 / -1;
-
-    }
-
-    label{
-
-      margin-bottom:0.5rem;
-      font-size:0.93rem;
-      font-weight:600;
-      color:var(--dark);
-      line-height:1.4;
-
-    }
-
-    .required{
-
-      color:var(--danger);
-
-    }
-
-    input,
-    select,
-    textarea{
-
-      width:100%;
-      max-width:100%;
-      min-width:0;
-      font-family:inherit;
-      color:var(--dark);
-
+    input, select, textarea{
+      width:100%; max-width:100%; min-width:0;
+      font-family:inherit; color:var(--dark);
       padding:0.88rem 1rem;
-
-      border:1px solid var(--border);
-
-      border-radius:12px;
-
-      font-size:0.95rem;
-      line-height:1.45;
-
+      border:1px solid var(--border); border-radius:12px;
+      font-size:0.95rem; line-height:1.45;
       outline:none;
-
       transition:border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-
       background:white;
-
     }
 
-    select{
-      text-overflow:ellipsis;
-      overflow:hidden;
-      white-space:nowrap;
-      cursor:pointer;
-    }
+    select{ text-overflow:ellipsis; overflow:hidden; white-space:nowrap; cursor:pointer; }
+    select:disabled{ background:var(--surface); color:var(--muted); cursor:not-allowed; }
 
-    select:disabled{
-      background:var(--surface);
-      color:var(--muted);
-      cursor:not-allowed;
-    }
-
-    input::placeholder,
-    textarea::placeholder{
-      color:#94a3b8;
-    }
+    input::placeholder, textarea::placeholder{ color:#94a3b8; }
 
     input:hover:not(:disabled):not(:focus),
     select:hover:not(:disabled):not(:focus),
-    textarea:hover:not(:disabled):not(:focus){
-      border-color:var(--border-hover);
-    }
+    textarea:hover:not(:disabled):not(:focus){ border-color:var(--border-hover); }
 
-    textarea{
+    textarea{ resize:vertical; min-height:125px; }
 
-      resize:vertical;
-      min-height:125px;
-
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus{
-
+    input:focus, select:focus, textarea:focus{
       border-color:var(--primary);
+      box-shadow:0 0 0 4px rgba(79,70,229,0.1);
+    }
 
-      box-shadow:
-      0 0 0 4px rgba(79,70,229,0.1);
-
+    /* Highlight invalid fields only after the user has tried to submit */
+    form.was-validated input:invalid,
+    form.was-validated select:invalid,
+    form.was-validated textarea:invalid{
+      border-color:var(--danger);
+      box-shadow:0 0 0 3px rgba(239,68,68,0.1);
     }
 
     .upload-box{
-
-      border:2px dashed var(--border-hover);
-      border-radius:16px;
+      border:2px dashed var(--border-hover); border-radius:16px;
       padding:clamp(1.25rem, 3vw, 2rem);
-      text-align:center;
-      background:#fafbff;
-
+      text-align:center; background:#fafbff;
       transition:border-color 0.25s ease, background-color 0.25s ease;
-
     }
 
-    .upload-box:hover,
-    .upload-box:focus-within{
+    .upload-box:hover, .upload-box:focus-within{ border-color:var(--primary); background:#f5f6ff; }
+    .upload-box.has-file{ border-style:solid; border-color:var(--success); background:#f0fdf8; }
 
-      border-color:var(--primary);
-      background:#f5f6ff;
-
-    }
-
-    .upload-box i{
-
-      font-size:2rem;
-      color:var(--primary);
-      margin-bottom:0.85rem;
-
-    }
-
-    .upload-box p{
-
-      color:var(--muted);
-      font-size:0.93rem;
-      margin-bottom:1.1rem;
-
-    }
+    .upload-box i{ font-size:2rem; color:var(--primary); margin-bottom:0.85rem; }
+    .upload-box p{ color:var(--muted); font-size:0.93rem; margin-bottom:1.1rem; }
 
     .upload-box input{
-
-      width:100%;
-      max-width:340px;
-      margin:0 auto;
-      display:block;
-      border:none;
-      background:transparent;
-      padding:0.25rem 0;
-      font-size:0.9rem;
-      color:var(--text);
-
+      width:100%; max-width:340px; margin:0 auto; display:block;
+      border:none; background:transparent;
+      padding:0.25rem 0; font-size:0.9rem; color:var(--text);
     }
+
+    .upload-box input:focus{ box-shadow:none; }
 
     .upload-box input::file-selector-button{
-
-      margin-right:0.85rem;
-      padding:0.55rem 1rem;
-      border:1px solid rgba(79,70,229,0.25);
-      border-radius:10px;
-      background:rgba(79,70,229,0.08);
-      color:var(--primary);
-      font-family:inherit;
-      font-weight:600;
-      font-size:0.88rem;
+      margin-right:0.85rem; padding:0.55rem 1rem;
+      border:1px solid rgba(79,70,229,0.25); border-radius:10px;
+      background:rgba(79,70,229,0.08); color:var(--primary);
+      font-family:inherit; font-weight:600; font-size:0.88rem;
       cursor:pointer;
       transition:background-color 0.2s ease, border-color 0.2s ease;
-
     }
 
-    .upload-box input::file-selector-button:hover{
-      background:rgba(79,70,229,0.14);
-      border-color:var(--primary);
-    }
+    .upload-box input::file-selector-button:hover{ background:rgba(79,70,229,0.14); border-color:var(--primary); }
+
+    .file-meta{ margin-top:0.75rem; font-size:0.86rem; color:var(--muted); word-break:break-word; }
+    .file-meta.ok{ color:#047857; font-weight:600; }
+    .file-meta.bad{ color:#b91c1c; font-weight:600; }
 
     .checkbox-group{
-
-      display:flex;
-      gap:0.9rem;
-      align-items:flex-start;
-
+      display:flex; gap:0.9rem; align-items:flex-start;
       padding:1.15rem 1.25rem;
-
-      border:1px solid var(--border);
-
-      border-radius:14px;
-
+      border:1px solid var(--border); border-radius:14px;
       background:#f8fafc;
-
     }
 
     .checkbox-group input{
-
-      width:auto;
-      flex-shrink:0;
-      margin-top:0.28rem;
-      transform:scale(1.15);
-      accent-color:var(--primary);
-      cursor:pointer;
-
+      width:auto; flex-shrink:0; margin-top:0.28rem;
+      transform:scale(1.15); accent-color:var(--primary); cursor:pointer;
     }
 
     .checkbox-group label{
-
-      margin:0;
-      font-weight:500;
-      font-size:0.94rem;
-      color:var(--text);
-      line-height:1.55;
-      cursor:pointer;
-
+      margin:0; font-weight:500; font-size:0.94rem;
+      color:var(--text); line-height:1.55; cursor:pointer;
     }
 
-    .submit-area{
+    .submit-area{ margin-top:2rem; border-top:1px solid var(--border); padding-top:1.75rem; }
 
-      margin-top:2rem;
-      border-top:1px solid var(--border);
-      padding-top:1.75rem;
+    .cf-turnstile{ margin-bottom:1.25rem; max-width:100%; overflow:hidden; }
 
+    /* Status banner (replaces alert() pop-ups) */
+    .form-status{
+      display:none;
+      gap:0.75rem; align-items:flex-start;
+      margin-bottom:1.25rem;
+      padding:0.95rem 1.1rem;
+      border-radius:12px; border:1px solid;
+      font-size:0.93rem; line-height:1.5;
     }
+
+    .form-status.show{ display:flex; }
+    .form-status i{ margin-top:0.2rem; }
+    .form-status.info{ background:#eef2ff; border-color:#c7d2fe; color:#3730a3; }
+    .form-status.success{ background:#ecfdf5; border-color:#a7f3d0; color:#065f46; }
+    .form-status.error{ background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+    .form-status a{ text-decoration:underline; font-weight:600; }
 
     .submit-btn{
-
-      width:100%;
-      border:none;
-      cursor:pointer;
-
-      padding:1.05rem 1.5rem;
-
-      border-radius:14px;
-
-      background:
-      linear-gradient(
-      135deg,
-      var(--primary),
-      var(--secondary)
-      );
-
-      color:white;
-      font-family:inherit;
-      font-size:1rem;
-      font-weight:700;
-      letter-spacing:0.01em;
-
+      width:100%; border:none; cursor:pointer;
+      padding:1.05rem 1.5rem; border-radius:14px;
+      background:linear-gradient(135deg, var(--primary), var(--secondary));
+      color:white; font-family:inherit; font-size:1rem; font-weight:700; letter-spacing:0.01em;
       box-shadow:0 8px 22px rgba(79,70,229,0.25);
       transition:transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-
+      display:inline-flex; align-items:center; justify-content:center; gap:0.6rem;
     }
 
-    .submit-btn:hover:not(:disabled){
+    .submit-btn:hover:not(:disabled){ transform:translateY(-2px); box-shadow:0 12px 28px rgba(79,70,229,0.32); }
+    .submit-btn:active:not(:disabled){ transform:translateY(0); }
+    .submit-btn:disabled{ opacity:0.7; cursor:not-allowed; box-shadow:none; }
 
-      transform:translateY(-2px);
-      box-shadow:0 12px 28px rgba(79,70,229,0.32);
-
+    .spinner{
+      width:1.05em; height:1.05em; flex-shrink:0;
+      border:2px solid rgba(255,255,255,0.4);
+      border-top-color:#fff; border-radius:50%;
+      animation:spin 0.8s linear infinite;
     }
 
-    .submit-btn:active:not(:disabled){
-      transform:translateY(0);
-    }
+    @keyframes spin{ to{ transform:rotate(360deg); } }
 
-    .submit-btn:disabled{
-      opacity:0.7;
-      cursor:not-allowed;
-      box-shadow:none;
-    }
-
-    /* ====================================
-       FALLBACK SECTION
-    ==================================== */
+    /* ============ FALLBACK ============ */
 
     .fallback-container{
-
       display:none;
-
-      background:white;
-
-      border-radius:var(--radius);
-      border:1px solid var(--border);
-
-      overflow:hidden;
-
-      box-shadow:var(--shadow);
-
-      margin-top:2.5rem;
-
+      background:white; border-radius:var(--radius);
+      border:1px solid var(--border); overflow:hidden;
+      box-shadow:var(--shadow); margin-top:2.5rem;
     }
 
     .fallback-header{
-
       padding:1.5rem 2rem;
-
-      background:
-      linear-gradient(
-      135deg,
-      #dc2626,
-      #7c2d12
-      );
-
+      background:linear-gradient(135deg, #dc2626, #7c2d12);
       color:white;
-
     }
 
-    .fallback-header h3{
+    .fallback-header h3{ margin-bottom:0.45rem; }
+    .fallback-header p{ color:rgba(255,255,255,0.88); font-size:0.95rem; }
 
-      margin-bottom:0.45rem;
+    .fallback-container iframe{ width:100%; height:min(850px, 75vh); border:none; display:block; }
 
-    }
-
-    .fallback-header p{
-
-      color:rgba(255,255,255,0.88);
-      font-size:0.95rem;
-
-    }
-
-    .fallback-container iframe{
-
-      width:100%;
-      height:min(850px, 75vh);
-      border:none;
-      display:block;
-
-    }
-
-    /* ====================================
-       FOOTER
-    ==================================== */
+    /* ============ FOOTER ============ */
 
     footer{
-
-      text-align:center;
-      padding:1.75rem 1rem;
-      color:var(--muted);
-      font-size:0.92rem;
+      text-align:center; padding:1.75rem 1rem;
+      color:var(--muted); font-size:0.92rem;
       border-top:1px solid var(--border);
-      background:white;
-      margin-top:auto;
-
+      background:white; margin-top:auto;
     }
 
-    /* ====================================
-       RESPONSIVE
-    ==================================== */
+    /* ============ RESPONSIVE ============ */
 
     @media(max-width:1024px){
-
-      .layout{
-
-        grid-template-columns:minmax(0, 1fr);
-
-      }
-
-      .sidebar{
-
-        position:relative;
-        top:0;
-
-      }
-
-      .sidebar-list{
-
-        grid-template-columns:repeat(2, minmax(0, 1fr));
-        gap:1.25rem 1.5rem;
-
-      }
-
+      .layout{ grid-template-columns:minmax(0, 1fr); }
+      .sidebar{ position:relative; top:0; }
+      .sidebar-list{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.25rem 1.5rem; }
     }
 
     @media(max-width:768px){
-
-      .sidebar-list{
-
-        grid-template-columns:1fr;
-        gap:1.1rem;
-
-      }
-
-      .form-grid{
-
-        grid-template-columns:1fr;
-        gap:1.1rem;
-
-      }
-
-      .form-section{
-
-        margin-bottom:1.75rem;
-        padding-bottom:1.75rem;
-
-      }
-
+      .sidebar-list{ grid-template-columns:1fr; gap:1.1rem; }
+      .form-grid{ grid-template-columns:1fr; gap:1.1rem; }
+      .form-section{ margin-bottom:1.75rem; padding-bottom:1.75rem; }
+      .fallback-header{ padding:1.25rem; }
     }
 
     @media(max-width:480px){
+      .hero-tag{ font-size:0.82rem; padding:0.45rem 0.95rem; }
+      .sidebar, .form-card{ border-radius:16px; }
+      .checkbox-group{ padding:1rem; }
+      .upload-box input::file-selector-button{ display:block; width:100%; margin:0 0 0.6rem 0; }
+    }
 
-      .hero-tag{
-        font-size:0.82rem;
-        padding:0.45rem 0.95rem;
-      }
-
-      .sidebar,
-      .form-card{
-        border-radius:16px;
-      }
-
-      .checkbox-group{
-        padding:1rem;
-      }
-
-      .upload-box input::file-selector-button{
-        display:block;
-        width:100%;
-        margin:0 0 0.6rem 0;
-      }
-
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior:auto; }
+      .spinner{ animation-duration:2s; }
+      .submit-btn, input, select, textarea, .upload-box{ transition:none; }
     }
 
   </style>
@@ -834,28 +395,18 @@
 <body>
 
   <section class="hero">
-
     <div class="hero-content">
-
       <div class="hero-tag">
-
         <i class="fa-solid fa-briefcase"></i>
         Careers at QubiSafe
-
       </div>
-
-      <h1>
-        QubiSafe Career Application Portal
-      </h1>
-
+      <h1>QubiSafe Career Application Portal</h1>
       <p>
         Apply for Technology, Cybersecurity, AI/ML, Cloud, Research,
         Legal, and innovation-driven opportunities at QubiSafe
-        Private Limited.  
+        Private Limited.
       </p>
-
     </div>
-
   </section>
 
   <div class="container">
@@ -872,28 +423,15 @@
         </p>
 
         <ul class="sidebar-list">
-
           <li>
-
-            <div class="icon-box">
-              <i class="fa-solid fa-file-pdf"></i>
-            </div>
-
+            <div class="icon-box"><i class="fa-solid fa-file-pdf"></i></div>
             <div class="sidebar-content">
               <h4>CV Upload</h4>
-              <p>
-                Upload your latest CV in PDF format only under 1MB size.
-              </p>
+              <p>Upload your latest CV in PDF format only, under 1 MB in size.</p>
             </div>
-
           </li>
-
           <li>
-
-            <div class="icon-box">
-              <i class="fa-solid fa-user-check"></i>
-            </div>
-
+            <div class="icon-box"><i class="fa-solid fa-user-check"></i></div>
             <div class="sidebar-content">
               <h4>Application Review Parameters</h4>
               <p>
@@ -901,41 +439,21 @@
                 experience, and its relevance for the selected project.
               </p>
             </div>
-
           </li>
-
           <li>
-
-            <div class="icon-box">
-              <i class="fa-solid fa-laptop-code"></i>
-            </div>
-
+            <div class="icon-box"><i class="fa-solid fa-laptop-code"></i></div>
             <div class="sidebar-content">
               <h4>Technology Focused Roles</h4>
-              <p>
-                Opportunities across cybersecurity, AI,
-                cloud, development, legal-tech, and R&D.
-              </p>
+              <p>Opportunities across cybersecurity, AI, cloud, development, legal-tech, and R&amp;D.</p>
             </div>
-
           </li>
-
           <li>
-
-            <div class="icon-box">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-
+            <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
             <div class="sidebar-content">
               <h4>Data Privacy</h4>
-              <p>
-                Candidate information is handled
-                securely with privacy concerns in place.
-              </p>
+              <p>Candidate information is handled securely with privacy concerns in place.</p>
             </div>
-
           </li>
-
         </ul>
 
       </aside>
@@ -943,615 +461,253 @@
       <div class="form-card" id="mainFormContainer">
 
         <div class="form-header">
-
-          <h2>
-            Application Form
-          </h2>
-
-          <p>
-            Complete all required details carefully before submission.
-          </p>
-          <p> Note: The application will be reviewed and the status will be updated to the mentioned email address within 48 hours of recieving the application.</p>
+          <h2>Application Form</h2>
+          <p>Complete all required details carefully before submission.</p>
+          <p>Note: The application will be reviewed and the status will be sent to the email address you provide within 48 hours of receiving the application.</p>
           <p>For queries mail us at <a href="mailto:hiring@qubisafe.com">hiring@qubisafe.com</a></p>
         </div>
 
-        <form id="careerForm">
+        <form id="careerForm" novalidate>
 
           <div class="form-section">
-
             <div class="section-title">
-
               <i class="fa-solid fa-user"></i>
-
-              <h3>
-                Personal Information
-              </h3>
-
+              <h3>Personal Information</h3>
             </div>
 
             <div class="form-grid">
 
               <div class="form-group">
-
-                <label>
-                  Full Name (As per vaild ID)
-                  <span class="required">*</span>
-                  
-
-                </label>
-
-                <input
-                  type="text"
-                  name="full_name"
-                  id="full_name"
-                  required
-                  placeholder="John Doe"
-
-                />
-
+                <label for="full_name">Full Name (As per valid ID) <span class="required">*</span></label>
+                <input type="text" name="full_name" id="full_name" required maxlength="120"
+                  autocomplete="name" placeholder="John Doe" />
               </div>
 
               <div class="form-group">
-
-                <label>
-                  Email Address
-                  <span class="required">*</span>
-                </label>
-
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  required
-                  placeholder="example@domain.com"
-                />
-
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" name="email" id="email" required maxlength="254"
+                  autocomplete="email" placeholder="example@domain.com" />
               </div>
 
               <div class="form-group">
-
-                <label>
-                  Mobile Number (Whatsapp)
-                  <span class="required">*</span>
-                </label>
-
-                <input
-                type="tel"
-                name="phone"
-                id="phone"
-                required
-                placeholder="9876543210"
-              />
-
+                <label for="phone">Mobile Number (WhatsApp) <span class="required">*</span></label>
+                <input type="tel" name="phone" id="phone" required
+                  pattern="^\+?[0-9][0-9\s\-]{8,15}$" inputmode="tel"
+                  autocomplete="tel" placeholder="9876543210"
+                  title="Enter a valid mobile number (10 digits, optionally with country code)" />
               </div>
 
               <div class="form-group">
-
-                <label>
-                  LinkedIn / Portfolio / GitHub URL
-                  <span class="required">*</span>
-                </label>
-
-                <input
-                  type="url"
-                  name="portfolio"
-                  id="portfolio"
-                  placeholder="https://"
-                />
-
+                <label for="portfolio">LinkedIn / Portfolio / GitHub URL <span class="required">*</span></label>
+                <input type="url" name="portfolio" id="portfolio" required maxlength="500"
+                  autocomplete="url" placeholder="https://" />
               </div>
 
               <div class="form-group">
-              <label for="state">
-                State
-                <span class="required">*</span>
-              </label>
+                <label for="state">State <span class="required">*</span></label>
+                <select name="state" id="state" required>
+                  <option value="">Select State</option>
+                </select>
+              </div>
 
-              <select name="state" id="state" required>
-                <option value="">Select State</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="city">
-                District / City
-                <span class="required">*</span>
-              </label>
-
-              <select name="city" id="city" required disabled>
-                <option value="">Select District / City</option>
-              </select>
-            </div>
+              <div class="form-group">
+                <label for="city">District / City <span class="required">*</span></label>
+                <select name="city" id="city" required disabled>
+                  <option value="">Select District / City</option>
+                </select>
+              </div>
 
             </div>
-
           </div>
 
           <div class="form-section">
-
             <div class="section-title">
-
               <i class="fa-solid fa-briefcase"></i>
-
-              <h3>
-                Position Details
-              </h3>
-
+              <h3>Position Details</h3>
             </div>
 
             <div class="form-grid">
 
               <div class="form-group">
-
-                <label>
-                  Position Applying For
-                  <span class="required">*</span>
-                </label>
-
-                <select
-                  name="position"
-                  id="position"
-                  required
-                >
-
-                  <option value="">
-                    Select Position
-                  </option>
-                  <option>Android Application Developer & Pentester Intern</option>
-                  <option>Research Intern - Ternary Logic Computing </option>
-                  <option> Cybersecurity Associate</option>
+                <label for="position">Position Applying For <span class="required">*</span></label>
+                <select name="position" id="position" required>
+                  <option value="">Select Position</option>
+                  <option>Android Application Developer &amp; Pentester Intern</option>
+                  <option>Research Intern - Ternary Logic Computing</option>
+                  <option>Cybersecurity Associate</option>
                   <option>Cybersecurity Research Intern</option>
                   <option>Full Stack Developer</option>
                   <option>Frontend Developer Intern</option>
                   <option>Android Application Developer Intern</option>
-                  <!-- <option>Cybersecurity Analyst</option> -->
-                  <!-- <option>SOC Analyst</option> -->
                   <option>AI / ML Research Intern</option>
-                  <option>IoT Security Intern </option>
+                  <option>IoT Security Intern</option>
                   <option>Quantum Technology Research</option>
                   <option>DevOps Engineer Intern</option>
                   <option>UI / UX Designer Intern</option>
                   <option>Digital Forensics Research Intern</option>
                   <option>Automotive Security Research Intern</option>
-                  <option>Legal & Compliance Intern</option>
+                  <option>Legal &amp; Compliance Intern</option>
                   <option>Research Associate</option>
-                  <option> Patent Analyst</option>
-                  <!-- <option> </option> -->
-                  <!-- <option>Internship Program</option> -->
-                  <!-- <option>Other Relevant Position</option> -->
-
+                  <option>Patent Analyst</option>
                 </select>
-
               </div>
 
               <div class="form-group">
-
-              <label> Project Interested in
-                <!-- <i style="font-size: 12px;"> 
-                  Select Additional Domain of Interest Except Applied Position Domain 
-                </i>  -->
-                <span class="required">*</span> 
-              </label>
-
-                <select
-                  name="project"
-                  id="project"
-                  required
-                >
-
-                
-                  <!-- <option value="">Select Domain</option>
-
-                  Software Development
-                  <option>Full Stack Development</option>
-                  <option>Frontend Development</option>
-                  <option>Backend Development</option>
-                  <option>Web Development</option>
-                  <option>Mobile Application Development</option>
-                  <option>Software Engineering</option>
-                  <option>API Development & Integration</option>
-                  <option>DevOps Engineering</option>
-                  <option>Site Reliability Engineering (SRE)</option>
-
-                  Cybersecurity
-                  <option>Cybersecurity</option>
-                  <option>Security Operations Center (SOC)</option>
-                  <option>Digital Forensics</option>
-                  <option>Incident Response</option>
-                  <option>Threat Intelligence</option>
-                  <option>Penetration Testing</option>
-                  <option>Vulnerability Assessment</option>
-                  <option>Cloud Security</option>
-                  <option>Application Security</option>
-                  <option>Network Security</option>
-                  <option>Governance Risk & Compliance (GRC)</option>
-                  <option>Information Security Management</option>
-                  <option>Cyber Law & Compliance</option>
-                  <option> Automotive Security</option>
-
-                  Artificial Intelligence
-                  <option>Artificial Intelligence (AI)</option>
-                  <option>Machine Learning (ML)</option>
-                  <option>Deep Learning</option>
-                  <option>Generative AI</option>
-                  <option>Natural Language Processing (NLP)</option>
-                  <option>Computer Vision</option>
-                  <option>AI Research</option>
-                  <option>AI Security</option>
-                  <option>Data Science</option>
-                  <option>Data Analytics</option>
-
-                  Cloud & Infrastructure
-                  <option>Cloud Computing</option>
-                  <option>AWS</option>
-                  <option>Microsoft Azure</option>
-                  <option>Google Cloud Platform (GCP)</option>
-                  <option>Cloud Architecture</option>
-                  <option>Infrastructure Engineering</option>
-                  <option>System Administration</option>
-                  <option>Virtualization Technologies</option>
-
-                  Research & Emerging Tech
-                  <option>Research & Development (R&D)</option>
-                  <option>Quantum Computing</option>
-                  <option>Quantum Cryptography</option>
-                  <option>Post-Quantum Security</option>
-                  <option>Blockchain Technology</option>
-                  <option>Web3 Technologies</option>
-                  <option>Distributed Ledger Technologies</option>
-                  <option>Internet of Things (IoT)</option>
-                  <option>Edge Computing</option>
-
-                  Design
-                  <option>UI/UX Design</option>
-                  <option>UX Design</option>
-                  <option>Product Design</option>
-                  <option>Graphic Design</option>
-                  <option>Motion Graphics</option>
-                  <option>Brand Design</option>
-
-                  Business & Operations
-                  <option>Business Development</option>
-                  <option>Sales</option>
-                  <option>Marketing</option>
-                  <option>Digital Marketing</option>
-                  <option>Content Writing</option>
-                  <option>Technical Writing</option>
-                  <option>Public Relations</option>
-                  <option>Customer Success</option>
-                  <option>Project Management</option>
-                  <option>Product Management</option>
-                  <option>Operations Management</option>
-
-                  Legal & Compliance
-                  <option>Legal Research</option>
-                  <option>Corporate Law</option>
-                  <option>Technology Law</option>
-                  <option>Cyber Law</option>
-                  <option>Intellectual Property Rights (IPR)</option>
-                  <option>Data Protection & Privacy Law</option>
-                  <option>Regulatory Compliance</option>
-                  <option>Contract Management</option>
-
-                  Finance & Administration
-                  <option>Finance & Accounts</option>
-                  <option>Taxation & GST</option>
-                  <option>Internal Audit</option>
-                  <option>Human Resources (HR)</option>
-                  <option>Recruitment & Talent Acquisition</option>
-                  <option>Administration</option>
-
-                  Education & Training
-                  <option>Technical Training</option>
-                  <option>E-Learning Development</option>
-                  <option>EdTech Solutions</option>
-                  <option>Research Assistance</option>
-
-                  Emerging Business Areas
-                  <option>Agricultural Technology (AgriTech)</option>
-                  <option>Renewable Energy Technology</option>
-                  <option>Smart Hospitality Solutions</option>
-                  <option>Healthcare Technology</option>
-                  <option>FinTech Solutions</option>
-                  <option>Logistics & Supply Chain Technology</option>
-
-                  Students
-                  <option>Cybersecurity Internship</option>
-                  <option>Software Development Internship</option>
-                  <option>AI/ML Internship</option>
-                  <option>Research Internship</option>
-                  <option>Legal Internship</option>
-                  <option>Business Development Internship</option>
-                  <option>Marketing Internship</option>
-                  <option>Open to Any Relevant Opportunity</option>
-                  <option></option>
-                  <option>Frontend Developer</option>
-                  <option>Backend Developer</option>
-                  <option>Cybersecurity Analyst</option>
-                  <option>SOC Analyst</option>
-                  <option>AI / ML Engineer</option>
-                  <option>Cloud Engineer</option>
-                  <option>DevOps Engineer</option>
-                  <option>UI / UX Designer</option>
-                  <option>Legal & Compliance</option>
-                  <option>Research Associate</option>
-                  <option>Internship Program</option>
-                  <option>Other Relevant Position</option> -->
-
+                <label for="project">Project Interested In <span class="required">*</span></label>
+                <select name="project" id="project" required>
                   <option value="">Select Project</option>
-                  <option>Secure Android Application Development & Mobile Security Research</option>
-                  <option value="Ternary Logic Computing & CPU Architecture">Ternary Logic Computing & CPU Architecture</option>
-                  <option value="Intelligent Networks (Netflow Monitor)">Intelligent Networks (Netflow Monitor)</option>
-                  <option value="SmartFactory Mapper">SmartFactory Mapper</option>
-                  <option value="Vendor-Agnostic Automotive Security Framework">Vendor-Agnostic Automotive Security Framework</option>
-                  <option value="AgriTech Precision Platform">AgriTech Precision Platform</option>
-                  <option value="Compiler AST Framework">Compiler AST Framework</option>
-                  <option value="Quantum Sensing PoC">Quantum Sensing PoC</option>
-                  <option value="Kali ISO Santoku Integration">Kali ISO Santoku Integration</option>
-                  <option value="HTTP/TCP Web Simulator">HTTP/TCP Web Simulator</option>
-                  <option value="Bug Hunting Program (Web Application Security)">Bug Hunting Program (Web Application Security)</option>
-                  <option value="MQTT Chat Builder">MQTT Chat Builder</option>
-                  <option value="Bug Hunting Program (Android Application Security)">Bug Hunting Program (Android Application Security)</option>
-
+                  <option>Secure Android Application Development &amp; Mobile Security Research</option>
+                  <option>Ternary Logic Computing &amp; CPU Architecture</option>
+                  <option>Intelligent Networks (Netflow Monitor)</option>
+                  <option>SmartFactory Mapper</option>
+                  <option>Vendor-Agnostic Automotive Security Framework</option>
+                  <option>AgriTech Precision Platform</option>
+                  <option>Compiler AST Framework</option>
+                  <option>Quantum Sensing PoC</option>
+                  <option>Kali ISO Santoku Integration</option>
+                  <option>HTTP/TCP Web Simulator</option>
+                  <option>Bug Hunting Program (Web Application Security)</option>
+                  <option>MQTT Chat Builder</option>
+                  <option>Bug Hunting Program (Android Application Security)</option>
                 </select>
-
               </div>
 
               <div class="form-group">
-
-                <label>
-                  Experience Level
-                  <span class="required">*</span>
-                </label>
-
-                <select name="experience" id="experience">
-
-                  <option value="">
-                    Select Experience
-                  </option>
-
+                <label for="experience">Experience Level <span class="required">*</span></label>
+                <select name="experience" id="experience" required>
+                  <option value="">Select Experience</option>
                   <option>Fresher</option>
                   <option>Less than 1 Year</option>
                   <option>1 - 3 Years</option>
                   <option>3 - 5 Years</option>
                   <option>5+ Years</option>
-
                 </select>
-
               </div>
 
               <div class="form-group">
-
-                <label>
-                 Expected Duration of Engagement
-                  <span class="required">*</span>
-                </label>
-
-                <select name="employment_type" id="employment_type">
-
-                  <option value="">
-                    Select Duration
-                  </option>
-
+                <label for="employment_type">Expected Duration of Engagement <span class="required">*</span></label>
+                <select name="employment_type" id="employment_type" required>
+                  <option value="">Select Duration</option>
                   <option>1-3 Months</option>
                   <option>3-6 Months</option>
                   <option>6 Months - 1 Year</option>
-                  <option>1-2 Year</option>
+                  <option>1-2 Years</option>
                   <option>2+ Years</option>
-
                 </select>
-
               </div>
 
             </div>
-
           </div>
 
           <div class="form-section">
-
             <div class="section-title">
-
               <i class="fa-solid fa-graduation-cap"></i>
-
-              <h3>
-                Education & Skills
-              </h3>
-
+              <h3>Education &amp; Skills</h3>
             </div>
 
             <div class="form-grid">
 
               <div class="form-group">
-
-             <label>
-                Highest Qualification
-                <span class="required">*</span>
-              </label>
-
-              <select name="qualification" id="qualification" required>
-
-                <option value="">Select Qualification</option>
-
-                <option>Currently Pursuing Graduation</option>
-                <option>Graduate</option>
-                <option>Currently Pursuing Postgraduation</option>
-                <option>Postgraduate</option>
-                <option>Doctorate (Ph.D.)</option>
-                <option>Professional Certification</option>
-                <option>Other</option>
-
-              </select>
-               </div>
+                <label for="qualification">Highest Qualification <span class="required">*</span></label>
+                <select name="qualification" id="qualification" required>
+                  <option value="">Select Qualification</option>
+                  <option>Currently Pursuing Graduation</option>
+                  <option>Graduate</option>
+                  <option>Currently Pursuing Postgraduation</option>
+                  <option>Postgraduate</option>
+                  <option>Doctorate (Ph.D.)</option>
+                  <option>Professional Certification</option>
+                  <option>Other</option>
+                </select>
+              </div>
 
               <div class="form-group">
-
-                <label>
-                  University / Institution
-                  <span class="required">*</span>
-                </label>
-
-                <input
-                  type="text"
-                  name="institution"
-                  id="institution"
-                />
-
+                <label for="institution">University / Institution <span class="required">*</span></label>
+                <input type="text" name="institution" id="institution" required maxlength="200"
+                  autocomplete="organization" />
               </div>
 
               <div class="form-group full-width">
-
-                <label>
-                  Skills / Certifications / Tools
-                  <span class="required">*</span>
-                </label>
-
-                <textarea
-                  name="skills"
-                  id="skills"
-                  placeholder="Mention technologies, frameworks, certifications, cloud platforms, legal expertise, AI/ML tools, cybersecurity labs, etc."
-                ></textarea>
-
+                <label for="skills">Skills / Certifications / Tools <span class="required">*</span></label>
+                <textarea name="skills" id="skills" required maxlength="5000"
+                  placeholder="Mention technologies, frameworks, certifications, cloud platforms, legal expertise, AI/ML tools, cybersecurity labs, etc."></textarea>
               </div>
 
             </div>
-
           </div>
 
           <div class="form-section">
-
             <div class="section-title">
-
               <i class="fa-solid fa-diagram-project"></i>
-
-              <h3>
-                Experience & Projects
-                
-              </h3>
-
+              <h3>Experience &amp; Projects</h3>
             </div>
 
             <div class="form-grid">
 
               <div class="form-group full-width">
-
-                <label>
-                  Professional Experience
-                  <span class="required">*</span>
-                </label>
-
-                <textarea
-                  name="experience_details"
-                  id="experience_details"
-                  placeholder="Describe previous experience, internships, achievements, or project exposure."
-                ></textarea>
-
+                <label for="experience_details">Professional Experience <span class="required">*</span></label>
+                <textarea name="experience_details" id="experience_details" required maxlength="5000"
+                  placeholder="Describe previous experience, internships, achievements, or project exposure."></textarea>
               </div>
 
               <div class="form-group full-width">
-
-                <label>
-                  Key Projects / Research Work
-                  <span class="required">*</span>
-                </label>
-
-                <textarea
-                  name="projects"
-                  id="projects"
-                  placeholder="Mention projects, GitHub repositories, publications, cybersecurity labs, research papers, etc."
-                ></textarea>
-
+                <label for="projects">Key Projects / Research Work <span class="required">*</span></label>
+                <textarea name="projects" id="projects" required maxlength="5000"
+                  placeholder="Mention projects, GitHub repositories, publications, cybersecurity labs, research papers, etc."></textarea>
               </div>
 
               <div class="form-group full-width">
-
-                <label>
-                  Why Would You Like To Join QubiSafe?
-                  <span class="required">*</span>
-                </label>
-
-                <textarea
-                  name="motivation"
-                  id="motivation"
-                  placeholder="Describe your interests, goals, and motivation."
-                ></textarea>
-
+                <label for="motivation">Why Would You Like To Join QubiSafe? <span class="required">*</span></label>
+                <textarea name="motivation" id="motivation" required maxlength="5000"
+                  placeholder="Describe your interests, goals, and motivation."></textarea>
               </div>
 
             </div>
-
           </div>
 
           <div class="form-section">
-
             <div class="section-title">
-
               <i class="fa-solid fa-file-arrow-up"></i>
-
-              <h3>
-                CV Upload
-              </h3>
-
+              <h3>CV Upload</h3>
             </div>
 
-            <div class="upload-box">
-
+            <div class="upload-box" id="uploadBox">
               <i class="fa-solid fa-cloud-arrow-up"></i>
-
-              <p>
-                Upload CV in PDF format only (Size less than 1MB only)
-              </p>
-
-              <input
-                type="file"
-                id="resume_pdf"
-                accept=".pdf"
-                required
-              />
-
+              <p>Upload CV in PDF format only (size less than 1 MB)</p>
+              <input type="file" id="resume_pdf" accept="application/pdf,.pdf" required
+                aria-describedby="fileMeta" />
+              <div class="file-meta" id="fileMeta" aria-live="polite">No file selected</div>
             </div>
-
           </div>
 
           <div class="form-section">
-
             <div class="section-title">
-
               <i class="fa-solid fa-circle-check"></i>
-
-              <h3>
-                Declaration
-              </h3>
-
+              <h3>Declaration</h3>
             </div>
 
             <div class="checkbox-group">
-
-              <input
-                type="checkbox"
-                id="declaration"
-                required
-              />
-
+              <input type="checkbox" id="declaration" required />
               <label for="declaration">
                 I hereby declare that all information provided in this
                 application form is accurate and complete to the best
                 of my knowledge.
               </label>
-
             </div>
-
           </div>
 
           <div class="submit-area">
 
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYCI6zdkwznYcuD" style="margin-bottom:1.25rem;"></div>
+            <div class="cf-turnstile"
+              data-sitekey="0x4AAAAAAGYCI6zdkwznYcuD"
+              data-callback="onTurnstileSuccess"
+              data-expired-callback="onTurnstileExpired"
+              data-error-callback="onTurnstileError"></div>
 
-            <button
-              type="submit"
-              id="submitBtn"
-              class="submit-btn"
-            >
-              Submit Application
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+              <span id="submitLabel">Submit Application</span>
             </button>
 
           </div>
@@ -1562,29 +718,13 @@
 
     </div>
 
-    <div
-      class="fallback-container"
-      id="fallbackForm"
-    >
-
+    <div class="fallback-container" id="fallbackForm">
       <div class="fallback-header">
-
-        <h3>
-          Alternate Application Portal
-        </h3>
-
-        <p>
-          If the primary application form is unavailable,
-          please use the alternate secure application portal below.
-        </p>
-
+        <h3>Alternate Application Portal</h3>
+        <p>If the primary application form is unavailable, please use the alternate secure application portal below.</p>
       </div>
-
-      <!-- <iframe
-        src="https://forms.zohopublic.in/YOUR_ZOHO_FORM_LINK"
-        loading="lazy"
-      ></iframe> -->
-
+      <!-- src is set by script only when the backup portal is actually needed -->
+      <iframe id="fallbackFrame" title="Alternate application form" loading="lazy"></iframe>
     </div>
 
   </div>
@@ -1594,151 +734,324 @@
   </footer>
 
   <script>
-    // 1. PLACE YOUR GOOGLE APPS SCRIPT WEB APP EXECUTION URL HERE
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzBMlmSA6vpCzKjFBa6n3aXd3-lqxZRy_OU-csEwCRIFHg8K_0Q_2o8YILa6HkIwgRb/exec'; 
+    (function () {
+      'use strict';
 
-    document.getElementById('careerForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+      /* ================= CONFIG ================= */
+      const CONFIG = {
+        APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzBMlmSA6vpCzKjFBa6n3aXd3-lqxZRy_OU-csEwCRIFHg8K_0Q_2o8YILa6HkIwgRb/exec',
 
-      // Simple Guard: trigger fallback layout directly if endpoint is missing
-      if (APPS_SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbzBMlmSA6vpCzKjFBa6n3aXd3-lqxZRy_OU-csEwCRIFHg8K_0Q_2o8YILa6HkIwgRb/exec' || APPS_SCRIPT_URL === '') {
-        triggerFallback("Primary backend endpoint missing. Redirecting to backup portal...");
-        return;
-      }
+        // Paste your real Zoho form URL here to enable the backup portal.
+        // Leave empty to show an email fallback instead.
+        FALLBACK_FORM_URL: '',
 
-      const turnstileToken = (
-        document.querySelector('#careerForm input[name="cf-turnstile-response"]')?.value ||
-        (window.turnstile ? window.turnstile.getResponse() : '') ||
-        ''
-      ).trim();
+        MAX_FILE_BYTES: 1024 * 1024,      // 1 MB
+        REQUEST_TIMEOUT_MS: 60000,        // Apps Script + Drive upload can take 5–20 s
+        REDIRECT_DELAY_MS: 2500,
+        SUCCESS_REDIRECT_URL: 'https://qubisafe.com/website/careers.html',
+        CONTACT_EMAIL: 'hiring@qubisafe.com'
+      };
 
-      if (!turnstileToken) {
-        alert("Please complete the security verification before submitting.");
-        return;
-      }
+      const FIELDS = [
+        'full_name', 'email', 'phone', 'state', 'city', 'portfolio',
+        'position', 'employment_type', 'project', 'experience',
+        'qualification', 'institution', 'skills', 'experience_details',
+        'projects', 'motivation'
+      ];
 
+      /* ================= ELEMENTS ================= */
+      const form = document.getElementById('careerForm');
       const submitBtn = document.getElementById('submitBtn');
-      const originalText = submitBtn.innerText;
-      
-      // Update UI Status indicators
-      submitBtn.innerText = "Uploading Application & Resume...";
-      submitBtn.disabled = true;
-
+      const statusBox = document.getElementById('formStatus');
       const fileInput = document.getElementById('resume_pdf');
-      const file = fileInput.files[0];
+      const fileMeta = document.getElementById('fileMeta');
+      const uploadBox = document.getElementById('uploadBox');
 
-      // Build out regular inputs object mapped directly
-        const payload = {
-        full_name: document.getElementById('full_name').value,
-        email: document.getElementById('email').value,
-        phone: document.getElementById('phone').value,
-        state: document.getElementById('state').value,
-        city: document.getElementById('city').value,
-        portfolio: document.getElementById('portfolio').value,
-        position: document.getElementById('position').value,
-        employment_type: document.getElementById('employment_type').value,
+      let isSubmitting = false;
+      let turnstileToken = '';
 
-        // FIXED
-        project: document.getElementById('project').value,
-
-        experience: document.getElementById('experience').value,
-        qualification: document.getElementById('qualification').value,
-        institution: document.getElementById('institution').value,
-        skills: document.getElementById('skills').value,
-        experience_details: document.getElementById('experience_details').value,
-
-        // This is the separate textarea for project descriptions
-        projects: document.getElementById('projects').value,
-
-        motivation: document.getElementById('motivation').value,
-        'cf-turnstile-response': turnstileToken,
-        fileData: null,
-        fileName: null
+      /* ================= TURNSTILE CALLBACKS ================= */
+      window.onTurnstileSuccess = function (token) {
+        turnstileToken = token;
+        if (statusBox.classList.contains('error') && /verification/i.test(statusBox.textContent)) {
+          hideStatus();
+        }
       };
-      // Wrap sending process inside a reusable processing block
-      const sendData = () => {
-        fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors', // Bypasses browser intercept blocks on cross-domain tracking redirects
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        })
-        .then(() => {
-          alert("Application submitted successfully! Our talent acquisition team will review your CV.");
-          document.getElementById('careerForm').reset();
-          if (window.turnstile) {
-            window.turnstile.reset();
-          }
-          submitBtn.innerText = originalText;
-          submitBtn.disabled = false;
-          const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
-          window.location.href = isLocal ? 'careers.html' : 'https://qubisafe.com/website/careers.html';
-        })
-        .catch(err => {
-          console.error("Transmission breakdown:", err);
-          if (window.turnstile) {
-            window.turnstile.reset();
-          }
-          triggerFallback("Network error intercepted during form relay. Opening alternate portal...");
+      window.onTurnstileExpired = function () {
+        turnstileToken = '';
+        showStatus('info', 'Security verification expired. It will refresh automatically — please wait a moment.');
+        resetTurnstile();
+      };
+      window.onTurnstileError = function () {
+        turnstileToken = '';
+        showStatus('error', 'Security verification could not load. Check your connection, disable strict content blockers, and refresh the page.');
+      };
+
+      function resetTurnstile() {
+        turnstileToken = '';
+        try { if (window.turnstile) window.turnstile.reset(); } catch (_) { /* ignore */ }
+      }
+
+      function getTurnstileToken() {
+        if (turnstileToken) return turnstileToken;
+        const hidden = form.querySelector('input[name="cf-turnstile-response"]');
+        if (hidden && hidden.value) return hidden.value.trim();
+        try { return (window.turnstile && window.turnstile.getResponse()) || ''; } catch (_) { return ''; }
+      }
+
+      /* ================= UI HELPERS ================= */
+      const ICONS = {
+        info: 'fa-circle-info',
+        success: 'fa-circle-check',
+        error: 'fa-triangle-exclamation'
+      };
+
+      function showStatus(type, message, allowHtml) {
+        statusBox.className = 'form-status show ' + type;
+        statusBox.innerHTML = '<i class="fa-solid ' + ICONS[type] + '" aria-hidden="true"></i><div></div>';
+        const body = statusBox.querySelector('div');
+        if (allowHtml) body.innerHTML = message; else body.textContent = message;
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideStatus() {
+        statusBox.className = 'form-status';
+        statusBox.innerHTML = '';
+      }
+
+      function setBusy(busy, label) {
+        isSubmitting = busy;
+        submitBtn.disabled = busy;
+        submitBtn.setAttribute('aria-busy', String(busy));
+        submitBtn.innerHTML = busy
+          ? '<span class="spinner" aria-hidden="true"></span><span>' + (label || 'Submitting…') + '</span>'
+          : '<span>' + (label || 'Submit Application') + '</span>';
+      }
+
+      function formatSize(bytes) {
+        return bytes < 1024 * 1024
+          ? (bytes / 1024).toFixed(0) + ' KB'
+          : (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      /* ================= FILE VALIDATION ================= */
+      function validateFile(file) {
+        if (!file) return 'Please upload your CV as a PDF.';
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        if (!isPdf) return 'Only PDF files are allowed.';
+        if (file.size === 0) return 'The selected file is empty.';
+        if (file.size > CONFIG.MAX_FILE_BYTES) {
+          return 'File is ' + formatSize(file.size) + '. Please upload a PDF under 1 MB.';
+        }
+        return '';
+      }
+
+      fileInput.addEventListener('change', function () {
+        const file = this.files[0];
+        uploadBox.classList.remove('has-file');
+        fileMeta.className = 'file-meta';
+
+        if (!file) { fileMeta.textContent = 'No file selected'; return; }
+
+        const err = validateFile(file);
+        if (err) {
+          this.value = '';
+          fileMeta.textContent = err;
+          fileMeta.classList.add('bad');
+          return;
+        }
+        fileMeta.textContent = '✓ ' + file.name + ' (' + formatSize(file.size) + ')';
+        fileMeta.classList.add('ok');
+        uploadBox.classList.add('has-file');
+      });
+
+      function readFileAsDataURL(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(reader.result); };
+          reader.onerror = function () { reject(new Error('Could not read the selected file.')); };
+          reader.readAsDataURL(file);
         });
-      };
+      }
 
-      // File ingestion parsing engine via Base64 binary reader
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(event) {
-          payload.fileData = event.target.result;
+      /* ================= NETWORK ================= */
+      async function postWithTimeout(url, body, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+        try {
+          // text/plain keeps this a "simple" CORS request (no preflight, which
+          // Apps Script can't answer), so the JSON reply is readable.
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: body,
+            redirect: 'follow',
+            signal: controller.signal
+          });
+          const text = await res.text();
+          try {
+            return JSON.parse(text);
+          } catch (_) {
+            // Apps Script returns an HTML page when the deployment is wrong
+            // (e.g. access not set to "Anyone", or script error before doPost).
+            const err = new Error('Unexpected response from server.');
+            err.kind = 'bad-response';
+            throw err;
+          }
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            const e = new Error('The request timed out.');
+            e.kind = 'timeout';
+            throw e;
+          }
+          if (!err.kind) err.kind = 'network';
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      /* ================= FALLBACK ================= */
+      function hasFallback() {
+        return !!CONFIG.FALLBACK_FORM_URL && !/YOUR_ZOHO/i.test(CONFIG.FALLBACK_FORM_URL);
+      }
+
+      function openFallback() {
+        const fallback = document.getElementById('fallbackForm');
+        const frame = document.getElementById('fallbackFrame');
+        if (!frame.src) frame.src = CONFIG.FALLBACK_FORM_URL;
+        fallback.style.display = 'block';
+        fallback.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function handleTransportFailure(reason) {
+        const mail = '<a href="mailto:' + CONFIG.CONTACT_EMAIL + '">' + CONFIG.CONTACT_EMAIL + '</a>';
+        if (hasFallback()) {
+          showStatus('error', reason + ' Please use the alternate application portal below.', true);
+          openFallback();
+        } else {
+          showStatus('error', reason + ' Please try again in a minute. If it keeps failing, email your CV to ' + mail + '.', true);
+        }
+      }
+
+      /* ================= SUBMIT ================= */
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+        hideStatus();
+
+        // 1. Client-side validation
+        form.classList.add('was-validated');
+        if (!form.checkValidity()) {
+          const firstInvalid = form.querySelector(':invalid');
+          showStatus('error', 'Please complete all required fields highlighted in red.');
+          if (firstInvalid) {
+            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () { firstInvalid.focus({ preventScroll: true }); }, 300);
+          }
+          return;
+        }
+
+        const file = fileInput.files[0];
+        const fileError = validateFile(file);
+        if (fileError) {
+          showStatus('error', fileError);
+          uploadBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        if (!CONFIG.APPS_SCRIPT_URL) {
+          handleTransportFailure('The application service is not configured.');
+          return;
+        }
+
+        const token = getTurnstileToken();
+        if (!token) {
+          showStatus('error', 'Please complete the security verification above the submit button.');
+          return;
+        }
+
+        // 2. Build payload
+        setBusy(true, 'Preparing your CV…');
+        const payload = {};
+        FIELDS.forEach(function (id) {
+          const el = document.getElementById(id);
+          payload[id] = el ? el.value.trim() : '';
+        });
+        payload['cf-turnstile-response'] = token;
+
+        try {
+          payload.fileData = await readFileAsDataURL(file);
           payload.fileName = file.name;
-          sendData();
-        };
-        reader.onerror = function() {
-          alert("Failed to parse the selected file string binary metadata.");
-          submitBtn.innerText = originalText;
-          submitBtn.disabled = false;
-        };
-        reader.readAsDataURL(file);
-      } else {
-        sendData();
-      }
-    });
+        } catch (err) {
+          setBusy(false);
+          showStatus('error', err.message);
+          return;
+        }
 
-    // Integrated helper routing structure to pop up the Zoho module smoothly 
-    function triggerFallback(alertMessage) {
-      alert(alertMessage);
-      const fallback = document.getElementById("fallbackForm");
-      if(fallback) {
-        fallback.style.display = "block";
-        fallback.scrollIntoView({ behavior: "smooth" });
-      }
-      const submitBtn = document.getElementById('submitBtn');
-      if(submitBtn) {
-        submitBtn.innerText = "Submitted via Backup";
-      }
-    }
+        // 3. Send
+        setBusy(true, 'Uploading application…');
+        showStatus('info', 'Uploading your application and CV. This usually takes 5–15 seconds — please keep this page open.');
+
+        let result;
+        try {
+          result = await postWithTimeout(CONFIG.APPS_SCRIPT_URL, JSON.stringify(payload), CONFIG.REQUEST_TIMEOUT_MS);
+        } catch (err) {
+          resetTurnstile();
+          setBusy(false);
+          const reason = err.kind === 'timeout'
+            ? 'The server took too long to respond.'
+            : err.kind === 'bad-response'
+              ? 'The application service returned an unexpected response.'
+              : 'We could not reach the application service (network error).';
+          console.error('Submission failed:', err);
+          handleTransportFailure(reason);
+          return;
+        }
+
+        // 4. Handle server response
+        if (result && result.result === 'success') {
+          setBusy(true, 'Submitted ✓');
+          showStatus('success', 'Application submitted successfully! Our talent acquisition team will review your CV and contact you at ' + payload.email + '.');
+          form.reset();
+          form.classList.remove('was-validated');
+          fileMeta.textContent = 'No file selected';
+          fileMeta.className = 'file-meta';
+          uploadBox.classList.remove('has-file');
+          resetTurnstile();
+
+          const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
+          setTimeout(function () {
+            location.href = isLocal ? 'careers.html' : CONFIG.SUCCESS_REDIRECT_URL;
+          }, CONFIG.REDIRECT_DELAY_MS);
+          return;
+        }
+
+        // Server answered with an error: show its message, don't open fallback
+        // (fallback is only for when the service itself is unreachable).
+        resetTurnstile();
+        setBusy(false);
+        const code = result && result.code;
+        const msg = (result && result.error) || 'Something went wrong. Please try again.';
+
+        if (code >= 500) {
+          handleTransportFailure(msg);
+        } else {
+          showStatus('error', msg + (code === 403 ? ' The verification widget has been refreshed.' : ''));
+        }
+      });
+
+      // Warm up the Apps Script container while the user fills the form,
+      // so the real submit doesn't pay the cold-start delay.
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          fetch(CONFIG.APPS_SCRIPT_URL, { method: 'GET', redirect: 'follow' }).catch(function () {});
+        }, 1500);
+      });
+    })();
   </script>
 
-  <script>
-document.getElementById('resume_pdf').addEventListener('change', function () {
-  const file = this.files[0];
-
-  if (!file) return;
-
-  if (file.type !== 'application/pdf') {
-    alert('Only PDF files are allowed.');
-    this.value = '';
-    return;
-  }
-
-  if (file.size > 1024 * 1024) {
-    alert('File size must be less than 1 MB.');
-    this.value = '';
-  }
-});
-</script>
-
-<script src="district_data.js"></script>
+  <script src="district_data.js"></script>
 
 </body>
 </html>
