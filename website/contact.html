@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/website/css/style.css">
   <link rel="stylesheet" href="/website/css/components.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     /* Premium submit button */
 #submitBtn{
@@ -119,6 +120,8 @@
     <textarea id="message" rows="6" required placeholder="Write your message here..."></textarea>
   </div>
 
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYCI6zdkwznYcuD" style="margin-top:1rem;"></div>
+
   <button type="submit" class="btn btn-primary" id="submitBtn">
   <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i>
   Send Message
@@ -195,6 +198,20 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
 
   statusBox.className = '';
   statusBox.style.display = 'none';
+
+  const turnstileToken = (
+    form.querySelector('input[name="cf-turnstile-response"]')?.value ||
+    (window.turnstile ? window.turnstile.getResponse() : '') ||
+    ''
+  ).trim();
+
+  if (!turnstileToken) {
+    statusBox.className = 'error';
+    statusBox.textContent = 'Please complete the security verification before submitting.';
+    statusBox.style.display = 'block';
+    return;
+  }
+
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending...';
 
@@ -205,6 +222,7 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
   formData.append('phone', document.getElementById('phone').value.trim());
   formData.append('subject', document.getElementById('subject').value.trim());
   formData.append('message', document.getElementById('message').value.trim());
+  formData.append('cf-turnstile-response', turnstileToken);
 
   try {
     const response = await fetch(scriptURL, {
@@ -231,6 +249,9 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
     statusBox.style.display = 'block';
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send Message';
+    if (window.turnstile) {
+      window.turnstile.reset();
+    }
   }
 });
 </script> 

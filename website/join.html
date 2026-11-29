@@ -17,6 +17,8 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
 
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
   <style>
 
     *{
@@ -1542,6 +1544,8 @@
 
           <div class="submit-area">
 
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYCI6zdkwznYcuD" style="margin-bottom:1.25rem;"></div>
+
             <button
               type="submit"
               id="submitBtn"
@@ -1602,6 +1606,17 @@
         return;
       }
 
+      const turnstileToken = (
+        document.querySelector('#careerForm input[name="cf-turnstile-response"]')?.value ||
+        (window.turnstile ? window.turnstile.getResponse() : '') ||
+        ''
+      ).trim();
+
+      if (!turnstileToken) {
+        alert("Please complete the security verification before submitting.");
+        return;
+      }
+
       const submitBtn = document.getElementById('submitBtn');
       const originalText = submitBtn.innerText;
       
@@ -1636,6 +1651,7 @@
         projects: document.getElementById('projects').value,
 
         motivation: document.getElementById('motivation').value,
+        'cf-turnstile-response': turnstileToken,
         fileData: null,
         fileName: null
       };
@@ -1652,11 +1668,17 @@
         .then(() => {
           alert("Application submitted successfully! Our talent acquisition team will review your CV.");
           document.getElementById('careerForm').reset();
+          if (window.turnstile) {
+            window.turnstile.reset();
+          }
           submitBtn.innerText = originalText;
           submitBtn.disabled = false;
         })
         .catch(err => {
           console.error("Transmission breakdown:", err);
+          if (window.turnstile) {
+            window.turnstile.reset();
+          }
           triggerFallback("Network error intercepted during form relay. Opening alternate portal...");
         });
       };
