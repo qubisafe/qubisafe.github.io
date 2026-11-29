@@ -1673,6 +1673,8 @@
           }
           submitBtn.innerText = originalText;
           submitBtn.disabled = false;
+          const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
+          window.location.href = isLocal ? 'careers.html' : 'https://qubisafe.com/website/careers.html';
         })
         .catch(err => {
           console.error("Transmission breakdown:", err);
