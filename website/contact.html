@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us - QubiSafe Private Limited</title>
+  <meta name="description" content="Get in touch with QubiSafe Private Limited for cybersecurity, software engineering, AI/ML, cloud solutions, and partnership inquiries.">
+  <link rel="canonical" href="https://qubisafe.com/website/contact.html">
   <link rel="icon" type="image/png" href="Media/solid_blank.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/website/css/style.css">
@@ -120,7 +122,12 @@
     <textarea id="message" rows="6" required placeholder="Write your message here..."></textarea>
   </div>
 
-  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGYCI6zdkwznYcuD" style="margin-top:1rem;"></div>
+  <div class="cf-turnstile"
+    data-sitekey="0x4AAAAAAGYCI6zdkwznYcuD"
+    data-callback="onContactTurnstileSuccess"
+    data-expired-callback="onContactTurnstileExpired"
+    data-error-callback="onContactTurnstileError"
+    style="margin-top:1rem;"></div>
 
   <button type="submit" class="btn btn-primary" id="submitBtn">
   <i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i>
@@ -192,14 +199,31 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
   const form = document.getElementById('contactForm');
   const statusBox = document.getElementById('status');
   const submitBtn = document.getElementById('submitBtn');
+  let isSubmitting = false;
+  let contactTurnstileToken = '';
+
+  window.onContactTurnstileSuccess = function (token) {
+    contactTurnstileToken = token;
+  };
+  window.onContactTurnstileExpired = function () {
+    contactTurnstileToken = '';
+    if (window.turnstile) {
+      window.turnstile.reset();
+    }
+  };
+  window.onContactTurnstileError = function () {
+    contactTurnstileToken = '';
+  };
 
   form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (isSubmitting) return;
 
   statusBox.className = '';
   statusBox.style.display = 'none';
 
   const turnstileToken = (
+    contactTurnstileToken ||
     form.querySelector('input[name="cf-turnstile-response"]')?.value ||
     (window.turnstile ? window.turnstile.getResponse() : '') ||
     ''
@@ -212,6 +236,7 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
     return;
   }
 
+  isSubmitting = true;
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending...';
 
@@ -224,12 +249,20 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
   formData.append('message', document.getElementById('message').value.trim());
   formData.append('cf-turnstile-response', turnstileToken);
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 30000);
+
   try {
     const response = await fetch(scriptURL, {
       method: 'POST',
-      body: formData
+      body: formData,
+      signal: controller.signal
       // No Content-Type header — let browser set it automatically
     });
+
+    if (!response.ok) {
+      throw new Error('Server returned status ' + response.status);
+    }
 
     const result = await response.json();
 
@@ -244,8 +277,13 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
   } catch (error) {
     console.error(error);
     statusBox.className = 'error';
-    statusBox.textContent = 'Unable to send your message right now. Please try again later.';
+    statusBox.textContent = error.name === 'AbortError'
+      ? 'The request timed out. Please try again.'
+      : 'Unable to send your message right now. Please try again later.';
   } finally {
+    clearTimeout(timeoutId);
+    isSubmitting = false;
+    contactTurnstileToken = '';
     statusBox.style.display = 'block';
     submitBtn.disabled = false;
     submitBtn.textContent = 'Send Message';
@@ -254,8 +292,9 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
     }
   }
 });
-</script> 
-
+</script>
+          </div>
+        </div>
 
         <div class="grid grid-3 fade-in" style="margin-top: 4rem;">
           <div class="glass-card">
@@ -265,7 +304,7 @@ const scriptURL = 'https://script.google.com/macros/s/AKfycbyzxCXlwgZg3197JOi_Bp
           </div>
           <div class="glass-card">
             <h3>📍 Address</h3>
-            <p> 15891, Shastriagar,<br> Tilwara Ghat Ghat Road, Jabalpur,482003</p>
+            <p>15891, Shastriagar,<br> Tilwara Ghat Road, Jabalpur, 482003</p>
           </div>
         </div>
       </div>

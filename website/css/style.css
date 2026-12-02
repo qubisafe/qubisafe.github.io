@@ -521,6 +521,8 @@ html {
 }
 
 .apply-button {
+  display: inline-block;
+  text-decoration: none;
   background: var(--gradient-accent);
   color: white;
   border: none;

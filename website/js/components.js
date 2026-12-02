@@ -286,11 +286,11 @@ class SearchComponent {
   performSearch(query) {
     // Simulate search results (replace with actual search logic)
     const mockResults = [
-      { title: 'Cybersecurity Services', url: 'services.html#cybersecurity' },
-      { title: 'AI & Machine Learning', url: 'services.html#ai' },
-      { title: 'Cloud Computing', url: 'services.html#cloud' },
-      { title: 'About QubiSafe Private Limited', url: 'about.html' },
-      { title: 'Contact Us', url: 'contact.html' }
+      { title: 'Cybersecurity Services', url: '/website/services.html#cybersecurity' },
+      { title: 'AI & Machine Learning', url: '/website/services.html#ai' },
+      { title: 'Cloud Computing', url: '/website/services.html#cloud' },
+      { title: 'About QubiSafe Private Limited', url: '/website/about.html' },
+      { title: 'Contact Us', url: '/website/contact.html' }
     ];
 
     const filteredResults = mockResults.filter(item => 
