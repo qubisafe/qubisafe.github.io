@@ -546,6 +546,8 @@
                   <option>UI / UX Designer Intern</option>
                   <option>Digital Forensics Research Intern</option>
                   <option>Automotive Security Research Intern</option>
+                  <option>Web &amp; Mobile Application Security Pentester</option>
+                  <option>OSINT &amp; Threat Intelligence Intern</option>
                   <option>Legal &amp; Compliance Intern</option>
                   <option>Research Associate</option>
                   <option>Patent Analyst</option>
@@ -739,7 +741,7 @@
 
       /* ================= CONFIG ================= */
       const CONFIG = {
-        APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzBMlmSA6vpCzKjFBa6n3aXd3-lqxZRy_OU-csEwCRIFHg8K_0Q_2o8YILa6HkIwgRb/exec',
+        APPS_SCRIPT_URL:'https://script.google.com/macros/s/AKfycbzBMlmSA6vpCzKjFBa6n3aXd3-lqxZRy_OU-csEwCRIFHg8K_0Q_2o8YILa6HkIwgRb/exec',
 
         // Paste your real Zoho form URL here to enable the backup portal.
         // Leave empty to show an email fallback instead.
@@ -933,6 +935,39 @@
           showStatus('error', reason + ' Please try again in a minute. If it keeps failing, email your CV to ' + mail + '.', true);
         }
       }
+
+      /* ================= PREFILL FROM QUERY ================= */
+      function normalizeValue(value) {
+        return String(value || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      }
+
+      function selectMatchingOption(selectId, rawValue) {
+        if (!rawValue) return;
+        const select = document.getElementById(selectId);
+        if (!select) return;
+
+        const target = normalizeValue(rawValue);
+        const match = Array.from(select.options).find(function (opt) {
+          return normalizeValue(opt.value || opt.textContent) === target ||
+                 normalizeValue(opt.textContent) === target;
+        });
+
+        if (match) {
+          select.value = match.value;
+        }
+      }
+
+      function prefillFromQuery() {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.toString()) return;
+
+        selectMatchingOption('position', params.get('position'));
+        selectMatchingOption('project', params.get('project'));
+        selectMatchingOption('experience', params.get('experience'));
+        selectMatchingOption('employment_type', params.get('duration') || params.get('employment_type'));
+      }
+
+      prefillFromQuery();
 
       /* ================= SUBMIT ================= */
       form.addEventListener('submit', async function (e) {
