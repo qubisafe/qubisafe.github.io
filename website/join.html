@@ -243,6 +243,21 @@
       outline-offset:2px;
     }
 
+    .field-hint{
+      margin-top:0.45rem;
+      padding:0.55rem 0.8rem;
+      border-radius:10px;
+      background:rgba(79,70,229,0.08);
+      border:1px solid rgba(79,70,229,0.2);
+      color:var(--primary-dark);
+      font-size:0.84rem;
+      line-height:1.45;
+      display:flex;
+      align-items:flex-start;
+      gap:0.5rem;
+    }
+    .field-hint i{ margin-top:0.18rem; flex-shrink:0; }
+
     label{ margin-bottom:0.5rem; font-size:0.93rem; font-weight:600; color:var(--dark); line-height:1.4; }
     .required{ color:var(--danger); }
 
@@ -643,12 +658,17 @@
                   <option>AgriTech Precision Platform</option>
                   <option>Compiler AST Framework</option>
                   <option>Quantum Sensing PoC</option>
+                  <option value="Privacy-Preserving QBOM Generator">Privacy-Preserving QBOM Generator (Quantum &amp; PQC Track)</option>
                   <option>Kali ISO Santoku Integration</option>
                   <option>HTTP/TCP Web Simulator</option>
                   <option>Bug Hunting Program (Web Application Security)</option>
                   <option>MQTT Chat Builder</option>
                   <option>Bug Hunting Program (Android Application Security)</option>
                 </select>
+                <div class="field-hint is-hidden" id="quantumProjectHint">
+                  <i class="fa-solid fa-atom" aria-hidden="true"></i>
+                  <span><strong>Quantum Track:</strong> Select <em>Quantum Sensing PoC</em> or <em>Privacy-Preserving QBOM Generator</em> for Quantum &amp; Post-Quantum Cryptography roles.</span>
+                </div>
               </div>
 
               <div class="form-group">
@@ -1139,7 +1159,21 @@
         selectMatchingOption('employment_type', params.get('duration') || params.get('employment_type'));
       }
 
+      const positionEl = document.getElementById('position');
+      const quantumProjectHint = document.getElementById('quantumProjectHint');
+
+      function updateQuantumProjectHint() {
+        if (!positionEl || !quantumProjectHint) return;
+        const isQuantum = /quantum/i.test(positionEl.value || '');
+        quantumProjectHint.classList.toggle('is-hidden', !isQuantum);
+      }
+
+      if (positionEl) {
+        positionEl.addEventListener('change', updateQuantumProjectHint);
+      }
+
       prefillFromQuery();
+      updateQuantumProjectHint();
 
       /* ================= SUBMIT ================= */
       form.addEventListener('submit', async function (e) {
@@ -1227,6 +1261,7 @@
           form.reset();
           cityEl.innerHTML = '<option value="">Select District / City</option>';
           setNationality('indian');
+          updateQuantumProjectHint();
           form.classList.remove('was-validated');
           fileMeta.textContent = 'No file selected';
           fileMeta.className = 'file-meta';
