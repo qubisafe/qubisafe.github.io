@@ -200,7 +200,8 @@
     .full-width{ grid-column:1 / -1; }
     .is-hidden{ display:none !important; }
 
-    .nationality-toggle{
+    .nationality-toggle,
+    .segmented-toggle{
       display:grid;
       grid-template-columns:repeat(2, minmax(0, 1fr));
       gap:0.45rem;
@@ -210,7 +211,8 @@
       border-radius:14px;
     }
 
-    .nationality-btn{
+    .nationality-btn,
+    .segmented-btn{
       border:none;
       background:transparent;
       color:var(--muted);
@@ -227,18 +229,21 @@
       transition:background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .nationality-btn:hover:not(.active){
+    .nationality-btn:hover:not(.active),
+    .segmented-btn:hover:not(.active){
       color:var(--dark);
       background:rgba(255,255,255,0.65);
     }
 
-    .nationality-btn.active{
+    .nationality-btn.active,
+    .segmented-btn.active{
       background:linear-gradient(135deg, var(--primary), var(--secondary));
       color:#ffffff;
       box-shadow:0 4px 12px rgba(79,70,229,0.25);
     }
 
-    .nationality-btn:focus-visible{
+    .nationality-btn:focus-visible,
+    .segmented-btn:focus-visible{
       outline:2px solid var(--primary);
       outline-offset:2px;
     }
@@ -260,6 +265,31 @@
 
     label{ margin-bottom:0.5rem; font-size:0.93rem; font-weight:600; color:var(--dark); line-height:1.4; }
     .required{ color:var(--danger); }
+
+    .label-row{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:0.4rem 0.75rem;
+      margin-bottom:0.5rem;
+    }
+    .label-row label{ margin-bottom:0; }
+    .label-link{
+      display:inline-flex;
+      align-items:center;
+      gap:0.35rem;
+      font-size:0.84rem;
+      font-weight:600;
+      color:var(--primary);
+      text-decoration:none;
+      transition:color 0.2s ease;
+    }
+    .label-link:hover{
+      color:var(--primary-dark);
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
 
     input, select, textarea{
       width:100%; max-width:100%; min-width:0;
@@ -442,7 +472,8 @@
       .sidebar, .form-card{ border-radius:16px; }
       .checkbox-group{ padding:1rem; }
       .upload-box input::file-selector-button{ display:block; width:100%; margin:0 0 0.6rem 0; }
-      .nationality-btn{ font-size:0.85rem; padding:0.65rem 0.6rem; gap:0.35rem; }
+      .nationality-btn,
+      .segmented-btn{ font-size:0.85rem; padding:0.65rem 0.6rem; gap:0.35rem; }
     }
 
     @media (prefers-reduced-motion: reduce){
@@ -647,31 +678,6 @@
               </div>
 
               <div class="form-group">
-                <label for="project">Project Interested In <span class="required">*</span></label>
-                <select name="project" id="project" required>
-                  <option value="">Select Project</option>
-                  <option>Secure Android Application Development &amp; Mobile Security Research</option>
-                  <option>Ternary Logic Computing &amp; CPU Architecture</option>
-                  <option>Intelligent Networks (Netflow Monitor)</option>
-                  <option>SmartFactory Mapper</option>
-                  <option>Vendor-Agnostic Automotive Security Framework</option>
-                  <option>AgriTech Precision Platform</option>
-                  <option>Compiler AST Framework</option>
-                  <option>Quantum Sensing PoC</option>
-                  <option value="Privacy-Preserving QBOM Generator">Privacy-Preserving QBOM Generator (Quantum &amp; PQC Track)</option>
-                  <option>Kali ISO Santoku Integration</option>
-                  <option>HTTP/TCP Web Simulator</option>
-                  <option>Bug Hunting Program (Web Application Security)</option>
-                  <option>MQTT Chat Builder</option>
-                  <option>Bug Hunting Program (Android Application Security)</option>
-                </select>
-                <div class="field-hint is-hidden" id="quantumProjectHint">
-                  <i class="fa-solid fa-atom" aria-hidden="true"></i>
-                  <span><strong>Quantum Track:</strong> Select <em>Quantum Sensing PoC</em> or <em>Privacy-Preserving QBOM Generator</em> for Quantum &amp; Post-Quantum Cryptography roles.</span>
-                </div>
-              </div>
-
-              <div class="form-group">
                 <label for="experience">Experience Level <span class="required">*</span></label>
                 <select name="experience" id="experience" required>
                   <option value="">Select Experience</option>
@@ -693,6 +699,64 @@
                   <option>1-2 Years</option>
                   <option>2+ Years</option>
                 </select>
+              </div>
+
+              <div class="form-group">
+                <label id="projectModeLabel">Project Interest <span class="required">*</span></label>
+                <div class="segmented-toggle" role="radiogroup" aria-labelledby="projectModeLabel">
+                  <button type="button" class="segmented-btn active" data-project-mode="existing" aria-pressed="true">
+                    <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                    <span>Existing Project</span>
+                  </button>
+                  <button type="button" class="segmented-btn" data-project-mode="proposed" aria-pressed="false">
+                    <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                    <span>Propose New</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group full-width" id="existingProjectGroup">
+                <div class="label-row">
+                  <label for="project">Project Interested In <span class="required">*</span></label>
+                  <a class="label-link js-projects-link" href="https://qubisafe.com/website/projects.html" target="_blank" rel="noopener noreferrer">
+                    <span>Explore projects</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+                <select name="project" id="project" required>
+                  <option value="">Select Project</option>
+                  <option>Secure Android Application Development &amp; Mobile Security Research</option>
+                  <option>Ternary Logic Computing &amp; CPU Architecture</option>
+                  <option>Intelligent Networks (Netflow Monitor)</option>
+                  <option>SmartFactory Mapper</option>
+                  <option>Vendor-Agnostic Automotive Security Framework</option>
+                  <option>AgriTech Precision Platform</option>
+                  <option>Compiler AST Framework</option>
+                  <option>Quantum Sensing PoC</option>
+                  <option value="Privacy-Preserving QBOM Generator">Privacy-Preserving QBOM Generator (Quantum &amp; PQC Track)</option>
+                  <option>AI-Efficient Logging: Beyond Plain Text</option>
+                  <option>Kali ISO Santoku Integration</option>
+                  <option>HTTP/TCP Web Simulator</option>
+                  <option>Bug Hunting Program (Web Application Security)</option>
+                  <option>MQTT Chat Builder</option>
+                  <option>Bug Hunting Program (Android Application Security)</option>
+                </select>
+                <div class="field-hint is-hidden" id="quantumProjectHint">
+                  <i class="fa-solid fa-atom" aria-hidden="true"></i>
+                  <span><strong>Quantum Track:</strong> Select <em>Quantum Sensing PoC</em> or <em>Privacy-Preserving QBOM Generator</em> for Quantum &amp; Post-Quantum Cryptography roles.</span>
+                </div>
+              </div>
+
+              <div class="form-group full-width is-hidden" id="proposedProjectGroup">
+                <div class="label-row">
+                  <label for="proposed_project">Proposed Project Title / Idea <span class="required">*</span></label>
+                  <a class="label-link js-projects-link" href="https://qubisafe.com/website/projects.html" target="_blank" rel="noopener noreferrer">
+                    <span>See existing projects</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+                <input type="text" name="proposed_project" id="proposed_project" maxlength="200" disabled
+                  placeholder="Enter your proposed project title or research topic (describe details below under Key Projects)" />
               </div>
 
             </div>
@@ -1160,16 +1224,55 @@
       }
 
       const positionEl = document.getElementById('position');
+      const projectEl = document.getElementById('project');
+      const proposedProjectEl = document.getElementById('proposed_project');
+      const existingProjectGroup = document.getElementById('existingProjectGroup');
+      const proposedProjectGroup = document.getElementById('proposedProjectGroup');
+      const projectModeBtns = document.querySelectorAll('[data-project-mode]');
       const quantumProjectHint = document.getElementById('quantumProjectHint');
+      let projectMode = 'existing';
 
       function updateQuantumProjectHint() {
         if (!positionEl || !quantumProjectHint) return;
-        const isQuantum = /quantum/i.test(positionEl.value || '');
+        const isQuantum = projectMode === 'existing' && /quantum/i.test(positionEl.value || '');
         quantumProjectHint.classList.toggle('is-hidden', !isQuantum);
       }
 
+      function setProjectMode(mode) {
+        projectMode = mode === 'proposed' ? 'proposed' : 'existing';
+        const isProposed = projectMode === 'proposed';
+
+        projectModeBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-project-mode') === projectMode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        existingProjectGroup.classList.toggle('is-hidden', isProposed);
+        proposedProjectGroup.classList.toggle('is-hidden', !isProposed);
+
+        projectEl.disabled = isProposed;
+        projectEl.required = !isProposed;
+        proposedProjectEl.disabled = !isProposed;
+        proposedProjectEl.required = isProposed;
+
+        updateQuantumProjectHint();
+      }
+
+      projectModeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setProjectMode(this.getAttribute('data-project-mode'));
+        });
+      });
+
       if (positionEl) {
         positionEl.addEventListener('change', updateQuantumProjectHint);
+      }
+
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:') {
+        document.querySelectorAll('.js-projects-link').forEach(function (link) {
+          link.setAttribute('href', 'projects.html');
+        });
       }
 
       prefillFromQuery();
@@ -1223,6 +1326,9 @@
           payload.state = intlCountryEl.value.trim();
           payload.city = intlCityEl.value.trim();
         }
+        if (projectMode === 'proposed') {
+          payload.project = 'Proposed: ' + proposedProjectEl.value.trim();
+        }
         payload['cf-turnstile-response'] = token;
 
         try {
@@ -1261,7 +1367,7 @@
           form.reset();
           cityEl.innerHTML = '<option value="">Select District / City</option>';
           setNationality('indian');
-          updateQuantumProjectHint();
+          setProjectMode('existing');
           form.classList.remove('was-validated');
           fileMeta.textContent = 'No file selected';
           fileMeta.className = 'file-meta';
